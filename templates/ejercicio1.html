@@ -3,53 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <style>
-        body{
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
+    <title>Primer Ejercicio</title>
+    <script>
+        var acumcad="";
+        function Agregar()
+        {
+            var cod,nomb,ape;
+            cod=window.document.form.txtcodigo.value;
+            nomb=window.document.form.txtnombre.value;
+            ape=window.document.form.txtapellido.value;
+
+            acumcad+=cod+" "+nomb+" "+ape+"\n";
+
+            window.document.form.txtcodigo.value="";
+            window.document.form.txtnombre.value="";
+            window.document.form.txtapellido.value="";
         }
-        .contenedor{
-            width: 320px;
-            margin: 100px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+
+        function Mostrar()
+        {
+            window.document.form.txtresultado.value=acumcad;
+        }
+    </script>
+    <style>
+        form{
+            font-family: Arial, Helvetica, sans-serif;
         }
         h2{
-            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+            font-weight: bold; 
+            color: coral;
+            text-decoration: underline;
+        }
+        table{
+            background-color:skyblue ;
+        }
+        td{
+            font-weight: bold;
         }
         input{
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            box-sizing: border-box;
-        }
-        button{
-            width: 100%;
-            padding: 10px;
-            background: #007bff;
-            color: white;
-            border: none;
-            border-radius: 5px;
-        }
-        .mensaje{
-            color: red;
-            text-align: center;
-            margin-top: 10px;
+            background-color:lightblue;
         }
     </style>
 </head>
 <body>
-    <div class="contenedor">
-        <h2>Iniciar sesión</h2>
-        <form action="/login" method="post">
-            <input type="text" name="usuario" placeholder="Usuario" required>
-            <input type="password" name="clave" placeholder="Contraseña" required>
-            <button type="submit">Ingresar</button>
+    <center>
+        <h2>Formulario en lina1-FLASK</h2>
+        <form name="form">
+            <table border="10">
+                <tr>
+                    <td>Codigo: </td>
+                    <td><input input type="text" name="txtcodigo"></td>
+                </tr>
+                <tr>
+                    <td>Nombre: </td>
+                    <td><input type="text" name="txtnombre"></td>
+                </tr>
+                <tr>
+                    <td>Apellido: </td>
+                    <td><input type="text" name="txtapellido"></td>
+                </tr>
+            </table>
+            <br>
+            <table border="10">
+                <tr>
+                    <td><input type="button" name="btnadicionar" value="Adicionar" onclick="Agregar()"></td>
+                    <td><input type="button" name="btnmostrar" value="Mostrar" onclick="Mostrar()"></td>
+                </tr>
+
+            </table>
+            <br>
+            <table>
+                <tr>
+                    <td>
+                        <textarea name="txtresultado" rows="10" cols="30">
+                        </textarea>
+                    </td>
+                </tr>
+            </table>
         </form>
-        <div class="mensaje">{{ mensaje }}</div>
-    </div>
+    </center>
+    
 </body>
 </html>
